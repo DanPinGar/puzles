@@ -6,10 +6,15 @@ import { createSupabaseServerClient } from '@/lib/auth/supabase-server';
 import { setLocalSessionCookie } from '@/lib/auth/session';
 
 const registerSchema = z.object({
-  email: z.string().email('Introduce un correo electrónico válido.'),
-  password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres.'),
+  email: z.string().trim().min(2, 'Introduce un usuario o correo válido.'),
+  password: z.string().min(4, 'La contraseña debe tener al menos 4 caracteres.'),
   displayName: z.string().min(2, 'Introduce tu nombre (mínimo 2 caracteres).').max(60),
 });
+
+function normalizeIdentifierToEmail(raw: string): string {
+  const clean = raw.toLowerCase().trim();
+  return clean.includes('@') ? clean : `${clean}@psicotragsa.local`;
+}
 
 export async function POST(request: Request) {
   try {
@@ -19,14 +24,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Datos inválidos' }, { status: 400 });
     }
 
-    const email = parsed.data.email.toLowerCase().trim();
+    const email = normalizeIdentifierToEmail(parsed.data.email);
     const { password, displayName } = parsed.data;
     const repo = getRepository();
 
     const access = await repo.isEmailAuthorized(email);
     if (!access.allowed) {
       return NextResponse.json(
-        { error: 'Acceso restringido: este correo no figura en la lista de opositores autorizados.' },
+        { error: 'Acceso restringido: este usuario no figura en la lista autorizada.' },
         { status: 403 },
       );
     }

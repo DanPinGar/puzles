@@ -37,9 +37,9 @@ pnpm install
 pnpm dev
 ```
 
-Abre `http://localhost:3000`. En modo local (`STORAGE_MODE=local`) existen dos cuentas de prueba listas para usar (contraseña `tragsa2026`):
-- `daniel@tragsa-prep.local` (Admin)
-- `leticia@tragsa-prep.local` (Leticia)
+Abre `http://localhost:3000`. En modo local (`STORAGE_MODE=local`) el acceso es directo por **usuario y contraseña** (sin correos):
+- `daniel` (Admin)
+- `leticia` (Leticia)
 
 ### Verificación y tests
 ```bash

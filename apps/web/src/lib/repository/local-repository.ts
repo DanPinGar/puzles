@@ -61,13 +61,13 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 function createInitialStore(): LocalStoreData {
   const now = new Date().toISOString();
   const danielId = '11111111-1111-4111-8111-111111111111';
-  const parejaId = '22222222-2222-4222-8222-222222222222';
+  const leticiaId = '22222222-2222-4222-8222-222222222222';
 
   return {
     profiles: [
       {
         id: danielId,
-        email: 'daniel@tragsa-prep.local',
+        email: 'daniel@psicotragsa.local',
         displayName: 'Daniel',
         role: 'admin',
         preferredFontSize: 'md',
@@ -75,8 +75,8 @@ function createInitialStore(): LocalStoreData {
         createdAt: now,
       },
       {
-        id: parejaId,
-        email: 'leticia@tragsa-prep.local',
+        id: leticiaId,
+        email: 'leticia@psicotragsa.local',
         displayName: 'Leticia',
         role: 'student',
         preferredFontSize: 'md',
@@ -87,26 +87,26 @@ function createInitialStore(): LocalStoreData {
     credentials: [
       {
         userId: danielId,
-        email: 'daniel@tragsa-prep.local',
-        passwordHash: hashPassword('tragsa2026'),
+        email: 'daniel@psicotragsa.local',
+        passwordHash: hashPassword('pink'),
       },
       {
-        userId: parejaId,
-        email: 'leticia@tragsa-prep.local',
-        passwordHash: hashPassword('tragsa2026'),
+        userId: leticiaId,
+        email: 'leticia@psicotragsa.local',
+        passwordHash: hashPassword('panf'),
       },
     ],
     allowedEmails: [
       {
-        email: 'daniel@tragsa-prep.local',
+        email: 'daniel@psicotragsa.local',
         role: 'admin',
-        note: 'Cuenta local de prueba (Admin)',
+        note: 'Cuenta principal (Daniel)',
         createdAt: now,
       },
       {
-        email: 'leticia@tragsa-prep.local',
+        email: 'leticia@psicotragsa.local',
         role: 'student',
-        note: 'Cuenta local de prueba (Leticia)',
+        note: 'Cuenta principal (Leticia)',
         createdAt: now,
       },
     ],
@@ -149,7 +149,10 @@ export class LocalFileRepository implements AppRepository {
   async authenticateLocal(email: string, password: string): Promise<UserProfile | null> {
     const store = readStore();
     const norm = email.toLowerCase().trim();
-    const cred = store.credentials.find((c) => c.email === norm);
+    const shortName = norm.includes('@') ? norm.split('@')[0]! : norm;
+    const cred = store.credentials.find(
+      (c) => c.email === norm || c.email.split('@')[0] === shortName,
+    );
     if (!cred || !verifyPassword(password, cred.passwordHash)) return null;
     return store.profiles.find((p) => p.id === cred.userId) ?? null;
   }
@@ -239,13 +242,16 @@ export class LocalFileRepository implements AppRepository {
 
   async isEmailAuthorized(email: string): Promise<{ allowed: boolean; role: 'student' | 'admin' }> {
     const norm = email.toLowerCase().trim();
+    const shortName = norm.includes('@') ? norm.split('@')[0]! : norm;
     const envAdmins = new Set(getEnvAdminEmails());
     const envAllowed = new Set([...getEnvAllowedEmails(), ...envAdmins]);
-    if (envAllowed.has(norm)) {
-      return { allowed: true, role: envAdmins.has(norm) ? 'admin' : 'student' };
+    if (envAllowed.has(norm) || envAllowed.has(shortName)) {
+      return { allowed: true, role: envAdmins.has(norm) || envAdmins.has(shortName) ? 'admin' : 'student' };
     }
     const store = readStore();
-    const found = store.allowedEmails.find((a) => a.email === norm);
+    const found = store.allowedEmails.find(
+      (a) => a.email === norm || a.email.split('@')[0] === shortName,
+    );
     if (found) return { allowed: true, role: found.role };
     if (!isPrivateAccessOnly()) return { allowed: true, role: 'student' };
     return { allowed: false, role: 'student' };

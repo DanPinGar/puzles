@@ -94,8 +94,11 @@ export function SettingsClient({
       <form onSubmit={saveProfile} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <h2 className="text-base font-bold text-slate-900">Perfil y preferencias de examen</h2>
         <p className="mt-0.5 text-xs text-slate-500">
-          Cuenta: <strong>{user.email}</strong> · Entorno:{' '}
-          <span className="font-mono uppercase">{storageMode}</span>
+          Cuenta:{' '}
+          <strong>
+            {user.email.endsWith('.local') ? user.email.split('@')[0] : user.email}
+          </strong>{' '}
+          · Entorno: <span className="font-mono uppercase">{storageMode}</span>
         </p>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-3">

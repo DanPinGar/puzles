@@ -116,7 +116,9 @@ export function AppShell({ user, pendingMistakesCount = 0, children }: AppShellP
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-600" aria-label="Administrador" />
                 )}
               </div>
-              <div className="truncate text-xs text-slate-500">{user.email}</div>
+              <div className="truncate text-xs text-slate-500">
+                {user.email.endsWith('.local') ? `@${user.email.split('@')[0]}` : user.email}
+              </div>
             </div>
             <button
               type="button"
