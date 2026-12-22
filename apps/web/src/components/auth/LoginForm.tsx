@@ -210,10 +210,10 @@ export function LoginForm({ storageMode, isPrivateAccess }: LoginFormProps) {
             <button
               type="button"
               disabled={loading}
-              onClick={() => void quickLocalLogin('pareja@tragsa-prep.local')}
+              onClick={() => void quickLocalLogin('leticia@tragsa-prep.local')}
               className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:border-teal-500 hover:text-teal-800"
             >
-              Entrar como Pareja
+              Entrar como Leticia
             </button>
           </div>
         </div>

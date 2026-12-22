@@ -76,8 +76,8 @@ function createInitialStore(): LocalStoreData {
       },
       {
         id: parejaId,
-        email: 'pareja@tragsa-prep.local',
-        displayName: 'Opositora',
+        email: 'leticia@tragsa-prep.local',
+        displayName: 'Leticia',
         role: 'student',
         preferredFontSize: 'md',
         targetExamDate: null,
@@ -92,7 +92,7 @@ function createInitialStore(): LocalStoreData {
       },
       {
         userId: parejaId,
-        email: 'pareja@tragsa-prep.local',
+        email: 'leticia@tragsa-prep.local',
         passwordHash: hashPassword('tragsa2026'),
       },
     ],
@@ -104,9 +104,9 @@ function createInitialStore(): LocalStoreData {
         createdAt: now,
       },
       {
-        email: 'pareja@tragsa-prep.local',
+        email: 'leticia@tragsa-prep.local',
         role: 'student',
-        note: 'Cuenta local de prueba (Pareja)',
+        note: 'Cuenta local de prueba (Leticia)',
         createdAt: now,
       },
     ],
