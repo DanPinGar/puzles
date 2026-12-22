@@ -1,0 +1,22 @@
+{
+  "name": "psicotecnicos-tragsa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma web profesional de preparación para exámenes psicotécnicos y prueba competencial (Grupo Tragsa)",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @psico/web dev",
+    "build": "pnpm --filter @psico/engine build && pnpm --filter @psico/web build",
+    "start": "pnpm --filter @psico/web start",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @psico/engine test && pnpm --filter @psico/web test",
+    "test:engine": "pnpm --filter @psico/engine test",
+    "db:generate": "pnpm --filter @psico/web db:generate",
+    "db:push": "pnpm --filter @psico/web db:push",
+    "db:seed": "pnpm --filter @psico/web db:seed"
+  }
+}
